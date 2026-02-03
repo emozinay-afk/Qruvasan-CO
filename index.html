@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Croissant &amp; Co | Artisanal Bakery &amp; Cafe</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Icons&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D97706", // Rich Amber/Brown
+                        "background-light": "#FFFBF5",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 251, 245, 0.8);
+        }
+
+        .dark .glass-nav {
+            background-color: rgba(18, 18, 18, 0.8);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300">
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-orange-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="material-icons text-primary text-3xl">bakery_dining</span>
+                <span class="font-display text-2xl font-bold tracking-tight text-primary">Croissant &amp; Co</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a class="hover:text-primary transition-colors" href="#">Home</a>
+                <a class="text-primary border-b-2 border-primary" href="#menu">Menu</a>
+                <a class="hover:text-primary transition-colors" href="#">Locations</a>
+                <a class="hover:text-primary transition-colors" href="#">About Us</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-orange-50 dark:hover:bg-slate-800 transition-colors"
+                    onclick="document.documentElement.classList.toggle('dark')">
+                    <span class="material-icons text-xl">dark_mode</span>
+                </button>
+                <button
+                    class="bg-primary text-white px-6 py-2.5 rounded-full font-semibold hover:opacity-90 transition-all shadow-md shadow-orange-200 dark:shadow-none">
+                    Order Now
+                </button>
+            </div>
+        </div>
+    </nav>
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="z-10">
+                <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4 block">Freshly Baked
+                    Daily</span>
+                <h1 class="font-display text-6xl md:text-7xl font-black mb-6 leading-tight">
+                    Golden, Flaky <br />
+                    <span class="text-primary">Perfection</span>
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-lg">
+                    Experience the authentic taste of artisanal French pastries, hand-rolled with premium butter and
+                    love in every layer.
+                </p>
+                <div class="flex gap-4">
+                    <a class="bg-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform"
+                        href="#menu">Explore Menu</a>
+                    <button
+                        class="border-2 border-primary text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-primary hover:text-white transition-all">Our
+                        Story</button>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+                <img alt="Freshly baked golden croissants"
+                    class="rounded-3xl shadow-2xl relative z-10 w-full object-cover aspect-[4/3]"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuApfmNBYTXxQi7Yfyt6AoczCsxcJH_6UpSXMm5FYUixEp0yznrb2YkL7ZumtKhSE1dotsGHkoFx6Rcr3i5vD2wmhVNZxjUvyxW7UjoOC9TnfhVrGqGElzMqdDaDo5J_Fg0WS0kWNHVxHoaUgQ4e9J6wC13C_W3aurvLsYtieB6hTiw7LobmUIYQi5pE2epXFwF9bBA6tfYpdgF6DjazFHsQZ1Od5f6PMOgI8eREaLUJJ2Bad93VOjtXb-hoYr5CLt6afX6dkegr1LoZ" />
+            </div>
+        </div>
+    </section>
+    <main class="max-w-7xl mx-auto px-6 py-20" id="menu">
+        <div class="mb-20">
+            <div class="flex items-center gap-4 mb-10">
+                <h2 class="font-display text-4xl font-bold">Signature Croissants</h2>
+                <div class="h-px bg-orange-200 dark:bg-slate-800 flex-grow"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-orange-50 dark:border-slate-800 group">
+                    <div class="relative overflow-hidden">
+                        <img alt="Classic Butter Croissant"
+                            class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6otw2zV1BnUJVh_tTuhd9Mh6VEEl76jbEbc2Z4XI2g_d58g05xbJ2-LMq3Bi6lCAPM5feUlJtAsDpxAExLYWB2WrGMpl1HQEhamSR6eQyE_X6zIpsN33_jLP6WLS7qVNgWYqrvfExlmEYyjKhTwyyNqT_QPbx5NIb2_Oqa0mAa5tccMQ1duZk1ltvmLGfkljfaifdv01-zDzjpcCO7RJQ7YIYPRk-zZggHAhoJTk8w8UW6uUKLxxZ3f9waTgNCJfgh-Dqy5MUGTiI" />
+                        <div
+                            class="absolute top-4 right-4 bg-white/90 dark:bg-slate-800/90 px-3 py-1 rounded-full text-sm font-bold text-primary">
+                            Popular</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold font-display">Classic Butter</h3>
+                            <span class="text-primary font-bold">$4.50</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Our award-winning 24-layer
+                            traditional French croissant. Pure butter delight.</p>
+                        <button
+                            class="w-full bg-slate-50 dark:bg-slate-800 hover:bg-primary hover:text-white text-slate-800 dark:text-slate-100 py-3 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
+                            <span class="material-icons text-xl">shopping_bag</span> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-orange-50 dark:border-slate-800 group">
+                    <div class="relative overflow-hidden">
+                        <img alt="Mini Croissant Basket"
+                            class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4AcLEGZ0k75Qs3xnoCs_1vNEjk8sgCiwyKJ7v7w7yD3nbOQ71Lz22tXDp14a-5BanK7K4UgwKk46OqIIr9yGxgNZzUrIwvGo7qW44QyBivo27T8Y783rNXdy4iV2ZOUjTy8EAnlrM9yo3jokDthB1MwceRXLGPWGmRsluFGsGsoz6JAYfEO25sBK1wjd5lvfdtsTDeBRzORd6jejSBHdBToFV3QNbIsvmWiSe4D5ZQhAt8R3LsludhwL7vv7ie6P0bvPYU5DXE9U7" />
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold font-display">Petite Basket</h3>
+                            <span class="text-primary font-bold">$8.25</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">A curated basket of 6 bite-sized mini
+                            croissants, perfect for sharing.</p>
+                        <button
+                            class="w-full bg-slate-50 dark:bg-slate-800 hover:bg-primary hover:text-white text-slate-800 dark:text-slate-100 py-3 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
+                            <span class="material-icons text-xl">shopping_bag</span> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mb-20">
+            <div class="flex items-center gap-4 mb-10">
+                <h2 class="font-display text-4xl font-bold">Fruit &amp; Cream Delights</h2>
+                <div class="h-px bg-orange-200 dark:bg-slate-800 flex-grow"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-orange-50 dark:border-slate-800 group">
+                    <div class="relative overflow-hidden">
+                        <img alt="Fruit filled croissant"
+                            class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYHMlbRyi4HpzrBtFnK8oNDmOo4KX8y1nAMeWQs7a9IddEITeDHMimdMRUYT4FSDJm-CEuwXqByCU5NMJ8UeniycHXl_F-571ZjQ3e1DOHKblg5Lc9ywmokuOGgRp1andxNkPoLlB_fBNN1wFz8LEjHkjEHXQjY7sVVNP9azjZ5_5qnVdOVpoKDuiWT9U4Z_Gh0F2fIK1AV4Fxn5dRYJfQ6Osg8qZRgEQjEkbd-tSgkUhQ87GogW2CNdMwgluewBik0x4brwaUMiuL" />
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold font-display">Berry Bliss Cloud</h3>
+                            <span class="text-primary font-bold">$7.50</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Stuffed with fresh strawberries,
+                            kiwi, and Madagascar vanilla whipped cream.</p>
+                        <button
+                            class="w-full bg-slate-50 dark:bg-slate-800 hover:bg-primary hover:text-white text-slate-800 dark:text-slate-100 py-3 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
+                            <span class="material-icons text-xl">shopping_bag</span> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mb-20">
+            <div class="flex items-center gap-4 mb-10">
+                <h2 class="font-display text-4xl font-bold">Boba &amp; Smoothies</h2>
+                <div class="h-px bg-orange-200 dark:bg-slate-800 flex-grow"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-orange-50 dark:border-slate-800 group col-span-1 md:col-span-2 lg:col-span-3">
+                    <div class="flex flex-col lg:flex-row">
+                        <img alt="Assorted Boba Drinks" class="lg:w-1/2 h-80 object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5Jy0-OU9izBM1iFWfyBPbKQYGqzmNugibBnnKyv4pTiGHzBlnQYh6-7C6d_eKPhmvLcULpE_-OZnCnxvt4WJzZ4kSVEGm6AfGTDEnD8VhV2nWN0ith6-UWjxrqrKdCbGoxKo4KDn8SJs-n7MzOmtEBBYeQSoAealm-2h5W_p_9H3-9RPfdQrehfh3S3PGBnWKJNuxyLCeVtKSfHVFwweRX6UDD4A20tjnGjrbMHJ4K9JE5Fq_X3fhC-PvuiNXphfTJ8rgxCUiWSYx" />
+                        <div class="p-8 lg:p-12 flex flex-col justify-center">
+                            <h3 class="text-3xl font-bold font-display mb-4">Signature Tea Collection</h3>
+                            <p class="text-slate-500 dark:text-slate-400 mb-8 max-w-md">Choose from Mango Passion, Taro
+                                Milk, Matcha Zen, or Berry Refresh. All served with honey-glazed tapioca pearls.</p>
+                            <div class="flex flex-wrap gap-3">
+                                <button class="bg-primary text-white px-6 py-2 rounded-full font-bold">Order
+                                    Mango</button>
+                                <button class="bg-primary text-white px-6 py-2 rounded-full font-bold">Order
+                                    Taro</button>
+                                <button class="bg-primary text-white px-6 py-2 rounded-full font-bold">Order
+                                    Matcha</button>
+                            </div>
+                            <p class="mt-6 text-primary font-bold">From $6.50</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mb-20">
+            <div class="flex items-center gap-4 mb-10">
+                <h2 class="font-display text-4xl font-bold">Chilled Beverages</h2>
+                <div class="h-px bg-orange-200 dark:bg-slate-800 flex-grow"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded-3xl text-center border border-orange-50 dark:border-slate-800 group">
+                    <img alt="Assorted canned drinks"
+                        class="h-32 mx-auto object-contain mb-4 group-hover:scale-110 transition-transform"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvrkguQO_F73PUq3rsQvs6eKNsMuPyJPAuD__0lh_yT3c4kdFRXZhSV0adgs2Z9NiTyhZzgqYtzuRa06a0ae-hms461YUssOkU4MyBwTDZcJW3ZxiAKJehnBcG_l1tGFKffe3513e52v69UX5N5-QsOOMUDIdreDF9BRPfKwbjaKnqXZQhtkGrrqtb2IaSWolBE5FWOtjRGiQchODS1rAPKy3Uu82OhF5Cwb6bpnhIdu6gkGKZ6kTMz5yy-Cz79zo0kJGUxqP68Oer" />
+                    <h3 class="font-bold mb-1">Canned Refreshments</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Variety of Soda &amp; Energy Drinks</p>
+                    <p class="text-primary font-bold mb-4">$2.50</p>
+                    <button
+                        class="w-full py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-sm font-bold hover:bg-primary hover:text-white transition-colors">Selection</button>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded-3xl text-center border border-orange-50 dark:border-slate-800 group">
+                    <div class="h-32 flex items-center justify-center mb-4">
+                        <span class="material-icons text-6xl text-orange-200">water_drop</span>
+                    </div>
+                    <h3 class="font-bold mb-1">Still Water</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Pure Mineral Water</p>
+                    <p class="text-primary font-bold mb-4">$1.50</p>
+                    <button
+                        class="w-full py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-sm font-bold hover:bg-primary hover:text-white transition-colors">Add</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-orange-50 dark:bg-slate-950 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="material-icons text-primary text-2xl">bakery_dining</span>
+                        <span class="font-display text-xl font-bold tracking-tight text-primary">Croissant &amp;
+                            Co</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                        Bringing the essence of French boulangerie to your doorstep. Baked fresh, every single morning.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a class="hover:text-primary" href="#">Home</a></li>
+                        <li><a class="hover:text-primary" href="#">Full Menu</a></li>
+                        <li><a class="hover:text-primary" href="#">Wholesale</a></li>
+                        <li><a class="hover:text-primary" href="#">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Support</h4>
+                    <ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a class="hover:text-primary" href="#">Contact Us</a></li>
+                        <li><a class="hover:text-primary" href="#">FAQ</a></li>
+                        <li><a class="hover:text-primary" href="#">Track Order</a></li>
+                        <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Newsletter</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Get sweet deals and updates.</p>
+                    <div class="flex">
+                        <input
+                            class="bg-white dark:bg-slate-900 border-none rounded-l-xl w-full px-4 py-3 focus:ring-1 focus:ring-primary text-sm"
+                            placeholder="Email address" type="email" />
+                        <button class="bg-primary text-white px-4 py-3 rounded-r-xl">
+                            <span class="material-icons">send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="border-t border-orange-100 dark:border-slate-800 pt-8 flex flex-col md:row items-center justify-between gap-4">
+                <p class="text-sm text-slate-400">© 2024 Croissant &amp; Co. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a class="text-slate-400 hover:text-primary" href="#"><span
+                            class="material-icons text-lg">facebook</span></a>
+                    <a class="text-slate-400 hover:text-primary" href="#"><span
+                            class="material-icons text-lg">camera_alt</span></a>
+                    <a class="text-slate-400 hover:text-primary" href="#"><span
+                            class="material-icons text-lg">alternate_email</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
