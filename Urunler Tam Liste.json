@@ -1,0 +1,137 @@
+{
+    "isletme_adi": "Qruvasan CO",
+    "para_birimi": "TL",
+    "guncelleme_tarihi": "2026-02-04",
+    "menu": {
+        "tatli_kruvasanlar": [
+            {
+                "urun": "Klasik Butter Croissant",
+                "icerik": "%100 Fransız Tereyağlı",
+                "fiyat": 120
+            },
+            {
+                "urun": "Pain au Chocolat",
+                "icerik": "Çift Çubuk Bitter Çikolatalı",
+                "fiyat": 145
+            },
+            {
+                "urun": "Bademli (Almond)",
+                "icerik": "Badem Kreması & File Badem",
+                "fiyat": 185
+            },
+            {
+                "urun": "Pistachio Dream",
+                "icerik": "Antep Fıstığı Kreması",
+                "fiyat": 210
+            },
+            {
+                "urun": "Çilekli & Kremalı",
+                "icerik": "Taze Çilek & Pastacı Kreması",
+                "fiyat": 195
+            },
+            {
+                "urun": "Lotus Biscoff",
+                "icerik": "Lotus Ezmesi & Bisküvi",
+                "fiyat": 190
+            }
+        ],
+        "tuzlu_kruvasanlar": [
+            {
+                "urun": "Füme Et & Gravyer",
+                "icerik": "Dana Füme & Gravyer Peyniri",
+                "fiyat": 240
+            },
+            {
+                "urun": "Caprese",
+                "icerik": "Mozeralla, Domates, Pesto",
+                "fiyat": 215
+            },
+            {
+                "urun": "Avokado & Yumurta",
+                "icerik": "Çırpılmış Yumurta & Avokado",
+                "fiyat": 230
+            }
+        ],
+        "sicak_kahveler": [
+            {
+                "urun": "Espresso",
+                "icerik": "Single Shot",
+                "fiyat": 85
+            },
+            {
+                "urun": "Americano",
+                "icerik": "Duble Shot Espresso & Su",
+                "fiyat": 105
+            },
+            {
+                "urun": "Latte / Cappuccino",
+                "icerik": "Espresso & Süt Köpüğü",
+                "fiyat": 125
+            },
+            {
+                "urun": "Flat White",
+                "icerik": "Double Ristretto & İnce Süt",
+                "fiyat": 135
+            },
+            {
+                "urun": "Cortado",
+                "icerik": "Eşit Miktarda Kahve & Süt",
+                "fiyat": 115
+            }
+        ],
+        "soguk_kahveler_ve_frappeler": [
+            {
+                "urun": "Iced Latte",
+                "icerik": "Buzlu Sütlü Kahve",
+                "fiyat": 135
+            },
+            {
+                "urun": "Iced Americano",
+                "icerik": "Buzlu Filtre Sertlikte Kahve",
+                "fiyat": 115
+            },
+            {
+                "urun": "Espresso Tonic",
+                "icerik": "Tonik, Espresso, Limon",
+                "fiyat": 155
+            },
+            {
+                "urun": "Caramel Frappe",
+                "icerik": "Karamel Sos & Krema",
+                "fiyat": 165
+            },
+            {
+                "urun": "Mocha Frappe",
+                "icerik": "Çikolata Sos & Krema",
+                "fiyat": 170
+            }
+        ],
+        "soguk_icecekler": [
+            {
+                "urun": "Ev Yapımı Limonata",
+                "icerik": "Taze Nane veya Çilek Seçeneği",
+                "fiyat": 110
+            },
+            {
+                "urun": "Taze Portakal Suyu",
+                "icerik": "Günlük Sıkım",
+                "fiyat": 130
+            },
+            {
+                "urun": "Gazlı İçecekler",
+                "icerik": "Kutu (Cola, Fanta, Sprite)",
+                "fiyat": 75
+            },
+            {
+                "urun": "Artizan Soğuk Çay",
+                "icerik": "Şeftali / Limon / Hibiskus",
+                "fiyat": 95
+            },
+            {
+                "urun": "Maden Suyu",
+                "icerik": "Cam Şişe",
+                "fiyat": 50
+            }
+        ]
+    }
+}

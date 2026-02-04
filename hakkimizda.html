@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Hakkımızda - Qruvasan Co</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Icons&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { primary: "#D97706", "background-light": "#FFFBF5", "background-dark": "#121212" },
+                    fontFamily: { display: ["Playfair Display", "serif"], sans: ["Inter", "sans-serif"] },
+                    borderRadius: { DEFAULT: "0.75rem" },
+                },
+            },
+        };
+    </script>
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 251, 245, 0.8);
+        }
+
+        .dark .glass-nav {
+            background-color: rgba(18, 18, 18, 0.8);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300">
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-orange-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="material-icons text-primary text-3xl">bakery_dining</span>
+                <span class="font-display text-2xl font-bold tracking-tight text-primary">Qruvasan Co</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a class="hover:text-primary transition-colors" href="index.html">Ana Sayfa</a>
+                <a class="text-primary border-b-2 border-primary" href="hakkimizda.html">Hakkımızda</a>
+                <a class="hover:text-primary transition-colors" href="menu.html">Menü</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-orange-50 dark:hover:bg-slate-800 transition-colors"
+                    onclick="document.documentElement.classList.toggle('dark')">
+                    <span class="material-icons text-xl">dark_mode</span>
+                </button>
+                <a href="odeme.html"
+                    class="relative bg-primary text-white px-6 py-2.5 rounded-full font-semibold hover:opacity-90 transition-all shadow-md shadow-orange-200 dark:shadow-none">
+                    Sipariş Ver
+                    <span id="cart-badge"
+                        class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 rounded-full items-center justify-center font-bold hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-16 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4 block">Hikayemiz</span>
+            <h1 class="font-display text-5xl md:text-6xl font-black mb-6 leading-tight">Biz Kimiz?</h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Qruvasan Co, el yapımı kruvasanlar
+                ve özel kahve çeşitleriyle misafirlerine unutulmaz lezzetler sunan bir butik kafe markasıdır.</p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <img alt="Qruvasan Co" class="rounded-3xl shadow-2xl w-full object-cover aspect-[4/3]"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuApfmNBYTXxQi7Yfyt6AoczCsxcJH_6UpSXMm5FYUixEp0yznrb2YkL7ZumtKhSE1dotsGHkoFx6Rcr3i5vD2wmhVNZxjUvyxW7UjoOC9TnfhVrGqGElzMqdDaDo5J_Fg0WS0kWNHVxHoaUgQ4e9J6wC13C_W3aurvLsYtieB6hTiw7LobmUIYQi5pE2epXFwF9bBA6tfYpdgF6DjazFHsQZ1Od5f6PMOgI8eREaLUJJ2Bad93VOjtXb-hoYr5CLt6afX6dkegr1LoZ" />
+                </div>
+                <div>
+                    <h2 class="font-display text-4xl font-bold mb-6">Tutkumuz</h2>
+                    <div class="space-y-4 text-slate-600 dark:text-slate-400">
+                        <p>Qruvasan Co, geleneksel Fransız fırıncılık tekniklerini modern Türk damak tadıyla buluşturur.
+                            Her sabah şafakla birlikte fırınlarımız açılır.</p>
+                        <p>Premium tereyağı, özenle seçilmiş unlar ve doğal malzemelerle hazırlanan ürünlerimiz, her
+                            lokmada gerçek bir lezzet deneyimi sunar.</p>
+                        <p>Kahve çekirdeklerimiz dünya genelinden özenle seçilir ve uzman baristalarımız tarafından
+                            titizlikle hazırlanır.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-bold mb-4">Değerlerimiz</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-orange-50 dark:border-slate-800 shadow-sm">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6"><span
+                            class="material-icons text-primary text-3xl">eco</span></div>
+                    <h3 class="font-display text-xl font-bold mb-3">Kalite</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Sadece en kaliteli malzemeleri kullanır, her
+                        üründe mükemmelliği hedefleriz.</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-orange-50 dark:border-slate-800 shadow-sm">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6"><span
+                            class="material-icons text-primary text-3xl">favorite</span></div>
+                    <h3 class="font-display text-xl font-bold mb-3">Sevgi</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Her ürünümüzü sevgiyle hazırlar,
+                        misafirlerimize sıcak bir atmosfer sunarız.</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-orange-50 dark:border-slate-800 shadow-sm">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6"><span
+                            class="material-icons text-primary text-3xl">schedule</span></div>
+                    <h3 class="font-display text-xl font-bold mb-3">Tazelik</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Tüm ürünlerimiz günlük olarak taze hazırlanır.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-primary/5">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-display text-4xl font-bold mb-6">Lezzetlerimizi Keşfedin</h2>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <a href="menu.html"
+                    class="bg-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform">Menüyü
+                    İncele</a>
+                <a href="odeme.html"
+                    class="border-2 border-primary text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-primary hover:text-white transition-all">Sipariş
+                    Ver</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-orange-50 dark:bg-slate-950 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center gap-2 mb-6">
+                <span class="material-icons text-primary text-2xl">bakery_dining</span>
+                <span class="font-display text-xl font-bold tracking-tight text-primary">Qruvasan Co</span>
+            </div>
+            <div
+                class="border-t border-orange-100 dark:border-slate-800 pt-8 flex flex-col md:row items-center justify-between gap-4">
+                <p class="text-sm text-slate-400">© 2024 Qruvasan Co. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Menü - Qruvasan Co</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Icons&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { primary: "#D97706", "background-light": "#FFFBF5", "background-dark": "#121212" },
+                    fontFamily: { display: ["Playfair Display", "serif"], sans: ["Inter", "sans-serif"] },
+                    borderRadius: { DEFAULT: "0.75rem" },
+                },
+            },
+        };
+    </script>
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 251, 245, 0.8);
+        }
+
+        .dark .glass-nav {
+            background-color: rgba(18, 18, 18, 0.8);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300">
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-orange-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="material-icons text-primary text-3xl">bakery_dining</span>
+                <span class="font-display text-2xl font-bold tracking-tight text-primary">Qruvasan Co</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a class="hover:text-primary transition-colors" href="index.html">Ana Sayfa</a>
+                <a class="hover:text-primary transition-colors" href="hakkimizda.html">Hakkımızda</a>
+                <a class="text-primary border-b-2 border-primary" href="menu.html">Menü</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-orange-50 dark:hover:bg-slate-800 transition-colors"
+                    onclick="document.documentElement.classList.toggle('dark')">
+                    <span class="material-icons text-xl">dark_mode</span>
+                </button>
+                <a href="odeme.html"
+                    class="relative bg-primary text-white px-6 py-2.5 rounded-full font-semibold hover:opacity-90 transition-all shadow-md shadow-orange-200 dark:shadow-none">
+                    Sipariş Ver
+                    <span id="cart-badge"
+                        class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 rounded-full items-center justify-center font-bold hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4 block">Lezzetler</span>
+            <h1 class="font-display text-5xl md:text-6xl font-black mb-6">Menümüz</h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Taze pişirilmiş kruvasanlar ve
+                özenle hazırlanmış içeceklerimiz</p>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 py-12" id="menu-container">
+        <!-- Menü JavaScript ile yüklenecek -->
+        <div class="text-center py-12">
+            <span class="material-icons text-6xl text-primary animate-spin">sync</span>
+            <p class="mt-4 text-slate-500">Menü yükleniyor...</p>
+        </div>
+    </main>
+
+    <footer class="bg-orange-50 dark:bg-slate-950 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center gap-2 mb-6">
+                <span class="material-icons text-primary text-2xl">bakery_dining</span>
+                <span class="font-display text-xl font-bold tracking-tight text-primary">Qruvasan Co</span>
+            </div>
+            <div
+                class="border-t border-orange-100 dark:border-slate-800 pt-8 flex flex-col md:row items-center justify-between gap-4">
+                <p class="text-sm text-slate-400">© 2024 Qruvasan Co. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        // Ürün verileri (JSON'dan)
+        const menuData = {
+            "tatli_kruvasanlar": [
+                { "urun": "Klasik Butter Croissant", "icerik": "%100 Fransız Tereyağlı", "fiyat": 120 },
+                { "urun": "Pain au Chocolat", "icerik": "Çift Çubuk Bitter Çikolatalı", "fiyat": 145 },
+                { "urun": "Bademli (Almond)", "icerik": "Badem Kreması & File Badem", "fiyat": 185 },
+                { "urun": "Pistachio Dream", "icerik": "Antep Fıstığı Kreması", "fiyat": 210 },
+                { "urun": "Çilekli & Kremalı", "icerik": "Taze Çilek & Pastacı Kreması", "fiyat": 195 },
+                { "urun": "Lotus Biscoff", "icerik": "Lotus Ezmesi & Bisküvi", "fiyat": 190 }
+            ],
+            "tuzlu_kruvasanlar": [
+                { "urun": "Füme Et & Gravyer", "icerik": "Dana Füme & Gravyer Peyniri", "fiyat": 240 },
+                { "urun": "Caprese", "icerik": "Mozeralla, Domates, Pesto", "fiyat": 215 },
+                { "urun": "Avokado & Yumurta", "icerik": "Çırpılmış Yumurta & Avokado", "fiyat": 230 }
+            ],
+            "sicak_kahveler": [
+                { "urun": "Espresso", "icerik": "Single Shot", "fiyat": 85 },
+                { "urun": "Americano", "icerik": "Duble Shot Espresso & Su", "fiyat": 105 },
+                { "urun": "Latte / Cappuccino", "icerik": "Espresso & Süt Köpüğü", "fiyat": 125 },
+                { "urun": "Flat White", "icerik": "Double Ristretto & İnce Süt", "fiyat": 135 },
+                { "urun": "Cortado", "icerik": "Eşit Miktarda Kahve & Süt", "fiyat": 115 }
+            ],
+            "soguk_kahveler_ve_frappeler": [
+                { "urun": "Iced Latte", "icerik": "Buzlu Sütlü Kahve", "fiyat": 135 },
+                { "urun": "Iced Americano", "icerik": "Buzlu Filtre Sertlikte Kahve", "fiyat": 115 },
+                { "urun": "Espresso Tonic", "icerik": "Tonik, Espresso, Limon", "fiyat": 155 },
+                { "urun": "Caramel Frappe", "icerik": "Karamel Sos & Krema", "fiyat": 165 },
+                { "urun": "Mocha Frappe", "icerik": "Çikolata Sos & Krema", "fiyat": 170 }
+            ],
+            "soguk_icecekler": [
+                { "urun": "Ev Yapımı Limonata", "icerik": "Taze Nane veya Çilek Seçeneği", "fiyat": 110 },
+                { "urun": "Taze Portakal Suyu", "icerik": "Günlük Sıkım", "fiyat": 130 },
+                { "urun": "Gazlı İçecekler", "icerik": "Kutu (Cola, Fanta, Sprite)", "fiyat": 75 },
+                { "urun": "Artizan Soğuk Çay", "icerik": "Şeftali / Limon / Hibiskus", "fiyat": 95 },
+                { "urun": "Maden Suyu", "icerik": "Cam Şişe", "fiyat": 50 }
+            ]
+        };
+
+        const categoryInfo = {
+            "tatli_kruvasanlar": { title: "Tatlı Kruvasanlar", icon: "bakery_dining", type: "croissant" },
+            "tuzlu_kruvasanlar": { title: "Tuzlu Kruvasanlar", icon: "lunch_dining", type: "croissant" },
+            "sicak_kahveler": { title: "Sıcak Kahveler", icon: "coffee", type: "drink" },
+            "soguk_kahveler_ve_frappeler": { title: "Soğuk Kahveler & Frappeler", icon: "ac_unit", type: "drink" },
+            "soguk_icecekler": { title: "Soğuk İçecekler", icon: "local_bar", type: "drink" }
+        };
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            let html = '';
+
+            for (const [category, products] of Object.entries(menuData)) {
+                const info = categoryInfo[category];
+                const isCroissant = info.type === 'croissant';
+
+                html += `
+                <div class="mb-16">
+                    <div class="flex items-center gap-4 mb-10">
+                        <span class="material-icons text-primary text-3xl">${info.icon}</span>
+                        <h2 class="font-display text-3xl font-bold">${info.title}</h2>
+                        <div class="h-px bg-orange-200 dark:bg-slate-800 flex-grow"></div>
+                    </div>
+                    <div class="grid grid-cols-1 ${isCroissant ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-4'} gap-6">
+                `;
+
+                products.forEach(product => {
+                    if (isCroissant) {
+                        html += `
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-orange-50 dark:border-slate-800 group" data-product="${product.urun}" data-price="${product.fiyat}">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-bold font-display">${product.urun}</h3>
+                                    <span class="text-primary font-bold product-price">₺${product.fiyat}</span>
+                                </div>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">${product.icerik}</p>
+                                <div class="product-actions">
+                                    <button onclick="showQuantitySelector(this)" class="add-btn w-full bg-slate-50 dark:bg-slate-800 hover:bg-primary hover:text-white py-3 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
+                                        <span class="material-icons text-xl">shopping_bag</span> Sepete Ekle
+                                    </button>
+                                    <div class="quantity-selector hidden">
+                                        <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 rounded-xl p-2">
+                                            <button onclick="changeQuantity(this, -1)" class="w-10 h-10 rounded-lg bg-primary text-white font-bold text-xl hover:bg-primary/80">-</button>
+                                            <span class="quantity-value font-bold text-lg">1</span>
+                                            <button onclick="changeQuantity(this, 1)" class="w-10 h-10 rounded-lg bg-primary text-white font-bold text-xl hover:bg-primary/80">+</button>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-2">
+                                            <span class="text-sm text-slate-500">Toplam: <span class="item-total font-bold text-primary">₺${product.fiyat}</span></span>
+                                            <button onclick="addToCart(this)" class="bg-primary text-white px-4 py-2 rounded-lg font-bold text-sm hover:bg-primary/80">Ekle</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                    } else {
+                        html += `
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl text-center border border-orange-50 dark:border-slate-800" data-product="${product.urun}" data-price="${product.fiyat}">
+                            <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <span class="material-icons text-primary text-3xl">${info.icon}</span>
+                            </div>
+                            <h3 class="font-bold mb-1">${product.urun}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">${product.icerik}</p>
+                            <p class="text-primary font-bold mb-3">₺${product.fiyat}</p>
+                            <div class="product-actions">
+                                <button onclick="showQuantitySelector(this)" class="add-btn w-full py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-sm font-bold hover:bg-primary hover:text-white transition-colors">Sepete Ekle</button>
+                                <div class="quantity-selector hidden mt-2">
+                                    <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 rounded-lg p-1">
+                                        <button onclick="changeQuantity(this, -1)" class="w-8 h-8 rounded bg-primary text-white font-bold hover:bg-primary/80">-</button>
+                                        <span class="quantity-value font-bold">1</span>
+                                        <button onclick="changeQuantity(this, 1)" class="w-8 h-8 rounded bg-primary text-white font-bold hover:bg-primary/80">+</button>
+                                    </div>
+                                    <div class="flex justify-between items-center mt-2 text-xs">
+                                        <span class="item-total font-bold text-primary">₺${product.fiyat}</span>
+                                        <button onclick="addToCart(this)" class="bg-primary text-white px-3 py-1 rounded font-bold hover:bg-primary/80">Ekle</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                    }
+                });
+
+                html += '</div></div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function showQuantitySelector(btn) {
+            const actions = btn.closest('.product-actions');
+            btn.classList.add('hidden');
+            actions.querySelector('.quantity-selector').classList.remove('hidden');
+        }
+
+        function changeQuantity(btn, delta) {
+            const selector = btn.closest('.quantity-selector');
+            const quantityEl = selector.querySelector('.quantity-value');
+            const card = btn.closest('[data-product]');
+            const price = parseInt(card.dataset.price);
+
+            let quantity = parseInt(quantityEl.textContent) + delta;
+            if (quantity < 1) quantity = 1;
+            if (quantity > 99) quantity = 99;
+
+            quantityEl.textContent = quantity;
+            selector.querySelector('.item-total').textContent = '₺' + (price * quantity);
+        }
+
+        function addToCart(btn) {
+            const card = btn.closest('[data-product]');
+            const name = card.dataset.product;
+            const price = parseInt(card.dataset.price);
+            const quantity = parseInt(card.querySelector('.quantity-value').textContent);
+
+            Cart.addItem(name, price, quantity);
+
+            // Reset UI
+            const actions = card.querySelector('.product-actions');
+            actions.querySelector('.add-btn').classList.remove('hidden');
+            const selector = actions.querySelector('.quantity-selector');
+            selector.classList.add('hidden');
+            selector.querySelector('.quantity-value').textContent = '1';
+            selector.querySelector('.item-total').textContent = '₺' + price;
+
+            showToast(name + ' sepete eklendi!');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-primary text-white px-6 py-3 rounded-xl shadow-lg z-50 animate-pulse';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        // Sayfa yüklendiğinde menüyü render et
+        document.addEventListener('DOMContentLoaded', renderMenu);
+    </script>
+</body>
+
+</html>

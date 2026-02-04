@@ -1,0 +1,36 @@
+{
+    "isletme_adi": "Qruvasan CO",
+    "para_birimi": "TL",
+    "kampanyalar": [
+        {
+            "baslik": "Klasik Başlangıç",
+            "paket_icerigi": "Klasik Butter Kruvasan + Americano",
+            "fiyat": 190,
+            "aciklama": "Güne çıtır bir başlangıç yapmak isteyenlere; günün ilk ışıkları kadar taze."
+        },
+        {
+            "baslik": "Öğle Kaçamağı",
+            "paket_icerigi": "Herhangi bir Tuzlu Kruvasan + Artizan Soğuk Çay",
+            "fiyat": 290,
+            "aciklama": "Öğle molanı biraz lezzet, biraz da ferahlıkla taçlandır diye yanındayız."
+        },
+        {
+            "baslik": "Tatlı Sohbetler",
+            "paket_icerigi": "Herhangi 2 Tatlı Kruvasan + 2 Latte",
+            "fiyat": 550,
+            "aciklama": "En tatlı anlar paylaştıkça çoğalır; sevdiğinle bir kahve arası vermen için hazırladık."
+        },
+        {
+            "baslik": "Frappe Keyfi",
+            "paket_icerigi": "Frappe alana, ikinci Frappe %50 indirimli",
+            "fiyat": "Değişken",
+            "aciklama": "Serinlik paylaştıkça güzel! Arkadaşınla beraber buz gibi bir molaya ne dersin?"
+        },
+        {
+            "baslik": "Kitap & Kruvasan",
+            "paket_icerigi": "Hafta içi 10:00 - 14:00 arası Filtre Kahve + Sade Kruvasan",
+            "fiyat": 170,
+            "aciklama": "Kitabını al gel, sakinliğin ve çıtırtının keyfini birlikte çıkaralım."
+        }
+    ]
+}

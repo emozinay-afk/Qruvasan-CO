@@ -1,307 +1,555 @@
 <!DOCTYPE html>
-
-<html class="light" lang="tr">
+<html lang="tr">
 
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Güvenli Ödeme - Croissant Cafe</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
+    <title>Güvenli Ödeme - Qruvasan Co</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Icons&amp;display=swap"
         rel="stylesheet" />
-    <script id="tailwind-config">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
-                    colors: {
-                        "primary": "#efa339",
-                        "background-light": "#fcfaf8",
-                        "background-dark": "#221a10",
-                    },
-                    fontFamily: {
-                        "display": ["Plus Jakarta Sans", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
+                    colors: { primary: "#D97706", "background-light": "#FFFBF5", "background-dark": "#121212" },
+                    fontFamily: { display: ["Playfair Display", "serif"], sans: ["Inter", "sans-serif"] },
+                    borderRadius: { DEFAULT: "0.75rem" },
                 },
             },
-        }
+        };
     </script>
     <style>
-        body {
-            font-family: "Plus Jakarta Sans", sans-serif;
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 251, 245, 0.8);
         }
 
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        .dark .glass-nav {
+            background-color: rgba(18, 18, 18, 0.8);
+        }
+
+        .campaign-drawer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .campaign-drawer.open {
+            max-height: 600px;
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
         }
     </style>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark text-[#1b160d] dark:text-[#fcfaf8] min-h-screen">
-    <div class="layout-container flex h-full grow flex-col">
-        <!-- Top Navigation Bar -->
-        <header
-            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f3eee7] dark:border-b-[#3a2f21] px-10 py-3 bg-white dark:bg-[#2d2419]">
-            <div class="flex items-center gap-4 text-[#1b160d] dark:text-[#fcfaf8]">
-                <div class="size-6 text-primary">
-                    <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                        <path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z"
-                            fill-rule="evenodd"></path>
-                    </svg>
-                </div>
-                <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Croissant Cafe</h2>
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300">
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-orange-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="material-icons text-primary text-3xl">bakery_dining</span>
+                <span class="font-display text-2xl font-bold tracking-tight text-primary">Qruvasan Co</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a class="hover:text-primary transition-colors" href="index.html">Ana Sayfa</a>
+                <a class="hover:text-primary transition-colors" href="hakkimizda.html">Hakkımızda</a>
+                <a class="hover:text-primary transition-colors" href="menu.html">Menü</a>
             </div>
-            <div class="flex flex-1 justify-end gap-8">
-                <div class="flex items-center gap-9">
-                    <a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Menü</a>
-                    <a class="text-sm font-medium leading-normal hover:text-primary transition-colors"
-                        href="#">Hakkımızda</a>
-                    <a class="text-sm font-medium leading-normal hover:text-primary transition-colors"
-                        href="#">İletişim</a>
-                </div>
-                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-primary/20"
-                    data-alt="User profile avatar icon"
-                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD5WWI3ZmyOdfFD9lYIegSYopa8IKjUuqZ-QnmyB_AoYdX6wSB0etOLmY2pCRk5Eog4rWkNUQaBvKuHYFts209N_tVjHOlF9ueR7gQ5aLazuhrxDGsrs7wiVRWYZnW84pd-JMVGdnmfgNcpaUGOfNCqepS5Yidc5K-T2M0JyoOcSlxIvscTkTTkl41aI8LSTd-KuZKGJqHnsXSrMDuOKgqobwlhSPVjuCChpJAQPAGLqstYIH9hCX3uhvUXQv2_GTJvkY7a0Hcn5Zj1");'>
-                </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-orange-50 dark:hover:bg-slate-800 transition-colors"
+                    onclick="document.documentElement.classList.toggle('dark')">
+                    <span class="material-icons text-xl">dark_mode</span>
+                </button>
             </div>
-        </header>
-        <main class="flex-1 flex justify-center py-10 px-4">
-            <div class="max-w-[1200px] w-full flex flex-col gap-8">
-                <!-- Progress Bar Section -->
-                <div class="w-full flex flex-col gap-3 px-4">
-                    <div class="flex gap-6 justify-between items-end">
-                        <h1
-                            class="text-[#1b160d] dark:text-[#fcfaf8] text-3xl font-black leading-tight tracking-[-0.033em]">
-                            Güvenli Ödeme</h1>
-                        <p class="text-primary text-sm font-bold leading-normal">Adım 2 / 3</p>
-                    </div>
-                    <div class="rounded-full bg-[#e7ddcf] dark:bg-[#3a2f21] h-2 w-full overflow-hidden">
-                        <div class="h-full rounded-full bg-primary" style="width: 66%;"></div>
-                    </div>
-                    <div
-                        class="flex gap-2 items-center text-[#9a794c] dark:text-[#b89a71] text-xs font-medium uppercase tracking-wider">
-                        <span>Sepet</span>
-                        <span class="material-symbols-outlined text-sm">chevron_right</span>
-                        <span class="text-primary font-bold">Ödeme</span>
-                        <span class="material-symbols-outlined text-sm">chevron_right</span>
-                        <span>Onay</span>
-                    </div>
-                </div>
-                <!-- Two Column Layout -->
-                <div class="flex flex-col lg:flex-row gap-8">
-                    <!-- Left Side: Order Summary -->
-                    <div class="flex-1 flex flex-col gap-6">
-                        <div
-                            class="bg-white dark:bg-[#2d2419] rounded-xl border border-[#f3eee7] dark:border-[#3a2f21] overflow-hidden shadow-sm">
-                            <h3
-                                class="text-[#1b160d] dark:text-[#fcfaf8] text-xl font-bold px-6 pt-6 pb-4 border-b border-[#f3eee7] dark:border-[#3a2f21]">
-                                Sipariş Özeti</h3>
-                            <div class="divide-y divide-[#f3eee7] dark:divide-[#3a2f21]">
-                                <!-- Item 1 -->
-                                <div class="flex items-center gap-4 px-6 py-4 justify-between">
-                                    <div class="flex items-center gap-4">
-                                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shadow-inner"
-                                            data-alt="Freshly baked golden plain croissant"
-                                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDZMqzpl1BurI-WSOSbbMMh5UAcXTQj_uDRSfeeHk-KaL4sdph7u61sF5KC9gsnxbnYYXAEJIlCGBnby5VAWj2Mh3KfH3D4gMW8S9M9YfUKLtwrdsuPaxtXl97P4w8WDjS4ZW6ycSyj-EMiAWj0zRkAe56JfoHPSbJB-_gpJ931o5TvXTbLrtzaIymx-1LpG91CpYmYH6BQbyOVePxwZXE6QaB_zh-CSKZPoSMXXVhVBVUSeWNDUkAWI-aIkP0f1idzaNSne6bhN7FC");'>
-                                        </div>
-                                        <div class="flex flex-col justify-center">
-                                            <p
-                                                class="text-[#1b160d] dark:text-[#fcfaf8] text-base font-bold leading-normal">
-                                                Sade Kruvasan</p>
-                                            <p class="text-[#9a794c] dark:text-[#b89a71] text-sm font-normal">Adet: 2
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="shrink-0 text-right">
-                                        <p
-                                            class="text-[#1b160d] dark:text-[#fcfaf8] text-base font-bold leading-normal">
-                                            ₺120.00</p>
-                                        <p class="text-[#9a794c] text-xs">₺60.00 / adet</p>
-                                    </div>
-                                </div>
-                                <!-- Item 2 -->
-                                <div class="flex items-center gap-4 px-6 py-4 justify-between">
-                                    <div class="flex items-center gap-4">
-                                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shadow-inner"
-                                            data-alt="Delicious strawberry topped croissant"
-                                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJkUS_05WT7loMdw1VpRmaR_eS9knhGV1bhzbsUsEIra_Mh5W5et2Cr_2hj77IqfVZiQXbmJD9KcfpjtVl1TC6jJki-sl7i_9fcYlreOqICbjGqwNuAG9Hlzv8FufEgE5f1HAwionQTpyh4FTPAQPftJKvTnhfttFzV0dsVXTlulVmW-S9pPUU7IcQ8JSvwvS7sa0xgDBOrzNK_NdRH0a-SBU07LmLCbHpfk7_QUJezID0opk146WMlVOOhutUn1Tf9-5bosIQKxoS");'>
-                                        </div>
-                                        <div class="flex flex-col justify-center">
-                                            <p
-                                                class="text-[#1b160d] dark:text-[#fcfaf8] text-base font-bold leading-normal">
-                                                Çilekli Kruvasan</p>
-                                            <p class="text-[#9a794c] dark:text-[#b89a71] text-sm font-normal">Adet: 1
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="shrink-0 text-right">
-                                        <p
-                                            class="text-[#1b160d] dark:text-[#fcfaf8] text-base font-bold leading-normal">
-                                            ₺85.00</p>
-                                    </div>
-                                </div>
-                                <!-- Item 3 -->
-                                <div class="flex items-center gap-4 px-6 py-4 justify-between">
-                                    <div class="flex items-center gap-4">
-                                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shadow-inner"
-                                            data-alt="Refreshing boba tea with pearls"
-                                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtulUfOZIWBBcZ5IeT4mIWxsU78V_rAMEVIKpJ-nCxn4qihTdcAAdeKearXLgRMZiNxKkIxeYxYJOOjwsJDyWk1YZDQSbWblPP8MLl87uTCaQfzlAkJWkbWJbtkKhJUuazrAJA-wY2lP0MFrotEaw4RtJbiL1bs90WKxOR9Q-I8vOSttmBXR8lxEV7fYOpwkCXFn8AEtAF8lzEn3hWgyotIZGUbJ4lAnlt75XQV8IarEcfhYg_7t0mRV6Kq_nEm30Paa13lBTrC6Ml");'>
-                                        </div>
-                                        <div class="flex flex-col justify-center">
-                                            <p
-                                                class="text-[#1b160d] dark:text-[#fcfaf8] text-base font-bold leading-normal">
-                                                Boba Çayı (Klasik)</p>
-                                            <p class="text-[#9a794c] dark:text-[#b89a71] text-sm font-normal">Adet: 1
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="shrink-0 text-right">
-                                        <p
-                                            class="text-[#1b160d] dark:text-[#fcfaf8] text-base font-bold leading-normal">
-                                            ₺95.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Totals Breakdown -->
-                            <div class="bg-[#fcfaf8] dark:bg-[#352a1d] p-6 space-y-3">
-                                <div class="flex justify-between text-sm">
-                                    <span class="text-[#9a794c] dark:text-[#b89a71]">Ara Toplam</span>
-                                    <span class="font-medium text-[#1b160d] dark:text-[#fcfaf8]">₺300.00</span>
-                                </div>
-                                <div class="flex justify-between text-sm">
-                                    <span class="text-[#9a794c] dark:text-[#b89a71]">Teslimat Ücreti</span>
-                                    <span class="font-medium text-[#1b160d] dark:text-[#fcfaf8]">₺25.00</span>
-                                </div>
-                                <div
-                                    class="border-t border-[#f3eee7] dark:border-[#4d3d2a] pt-3 flex justify-between items-center">
-                                    <span class="text-lg font-bold">Toplam</span>
-                                    <span class="text-2xl font-black text-primary">₺325.00</span>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Trust Badge -->
-                        <div class="flex items-center gap-3 p-4 bg-primary/10 border border-primary/20 rounded-lg">
-                            <span class="material-symbols-outlined text-primary">verified_user</span>
-                            <p class="text-xs text-[#9a794c] dark:text-[#b89a71] leading-tight">
-                                Ödemeniz 256-bit SSL sertifikası ile uçtan uca şifrelenmektedir. Kart bilgileriniz
-                                sunucularımızda saklanmaz.
-                            </p>
-                        </div>
-                    </div>
-                    <!-- Right Side: Payment Form -->
-                    <div class="flex-[1.2] flex flex-col gap-6">
-                        <div
-                            class="bg-white dark:bg-[#2d2419] rounded-xl border border-[#f3eee7] dark:border-[#3a2f21] p-8 shadow-sm">
-                            <h3
-                                class="text-[#1b160d] dark:text-[#fcfaf8] text-xl font-bold mb-6 flex items-center gap-2">
-                                <span class="material-symbols-outlined text-primary">payment</span>
-                                Ödeme ve Teslimat Bilgileri
-                            </h3>
-                            <form class="space-y-6">
-                                <!-- Personal Info -->
-                                <div class="space-y-4">
-                                    <div>
-                                        <label
-                                            class="block text-sm font-bold text-[#1b160d] dark:text-[#fcfaf8] mb-1">Ad
-                                            Soyad</label>
-                                        <input
-                                            class="w-full rounded-lg border-[#e7ddcf] dark:border-[#4d3d2a] bg-transparent focus:ring-primary focus:border-primary transition-all"
-                                            placeholder="Kartın üzerindeki isim" type="text" />
-                                    </div>
-                                    <div>
-                                        <label
-                                            class="block text-sm font-bold text-[#1b160d] dark:text-[#fcfaf8] mb-1">Teslimat
-                                            Adresi</label>
-                                        <textarea
-                                            class="w-full rounded-lg border-[#e7ddcf] dark:border-[#4d3d2a] bg-transparent focus:ring-primary focus:border-primary transition-all"
-                                            placeholder="Sokağınız, daire no, kat, ilçe/il" rows="3"></textarea>
-                                    </div>
-                                </div>
-                                <!-- Card Info -->
-                                <div class="space-y-4 pt-4 border-t border-[#f3eee7] dark:border-[#3a2f21]">
-                                    <p class="text-sm font-bold text-[#9a794c] uppercase tracking-wider">Kart Bilgileri
-                                    </p>
-                                    <div>
-                                        <label class="block text-sm font-medium mb-1">Kart Numarası</label>
-                                        <div class="relative">
-                                            <input
-                                                class="w-full rounded-lg border-[#e7ddcf] dark:border-[#4d3d2a] bg-transparent focus:ring-primary focus:border-primary transition-all pl-4 pr-12"
-                                                placeholder="0000 0000 0000 0000" type="text" />
-                                            <div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
-                                                <div class="w-8 h-5 bg-gray-200 rounded-sm"></div>
-                                                <div class="w-8 h-5 bg-gray-300 rounded-sm"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="grid grid-cols-2 gap-4">
-                                        <div>
-                                            <label class="block text-sm font-medium mb-1">Son Kullanma (AA/YY)</label>
-                                            <input
-                                                class="w-full rounded-lg border-[#e7ddcf] dark:border-[#4d3d2a] bg-transparent focus:ring-primary focus:border-primary transition-all"
-                                                placeholder="MM/YY" type="text" />
-                                        </div>
-                                        <div>
-                                            <label class="block text-sm font-medium mb-1">CVV</label>
-                                            <input
-                                                class="w-full rounded-lg border-[#e7ddcf] dark:border-[#4d3d2a] bg-transparent focus:ring-primary focus:border-primary transition-all"
-                                                placeholder="123" type="text" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Terms -->
-                                <div class="flex items-start gap-3 py-2">
-                                    <input class="mt-1 rounded border-[#e7ddcf] text-primary focus:ring-primary"
-                                        id="terms" type="checkbox" />
-                                    <label class="text-xs text-[#9a794c] leading-normal" for="terms">
-                                        <a class="underline text-primary" href="#">Mesafeli Satış Sözleşmesi</a>'ni ve
-                                        <a class="underline text-primary" href="#">Kullanım Koşulları</a>'nı okudum,
-                                        kabul ediyorum.
-                                    </label>
-                                </div>
-                                <!-- Submit Button -->
-                                <button
-                                    class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 group"
-                                    type="submit">
-                                    <span
-                                        class="material-symbols-outlined text-lg transition-transform group-hover:scale-110">lock</span>
-                                    Ödemeyi Tamamla (₺325.00)
-                                </button>
-                                <!-- Payment Icons -->
-                                <div
-                                    class="flex justify-center gap-4 opacity-50 grayscale hover:grayscale-0 transition-all">
-                                    <span class="text-xs font-bold border border-gray-400 px-2 py-1 rounded">VISA</span>
-                                    <span
-                                        class="text-xs font-bold border border-gray-400 px-2 py-1 rounded">MASTERCARD</span>
-                                    <span class="text-xs font-bold border border-gray-400 px-2 py-1 rounded">TROY</span>
-                                </div>
-                            </form>
-                        </div>
-                        <a class="flex items-center justify-center gap-2 text-sm text-[#9a794c] hover:text-primary transition-colors"
-                            href="#">
-                            <span class="material-symbols-outlined text-sm">arrow_back</span>
-                            Sepete Geri Dön
-                        </a>
-                    </div>
-                </div>
+        </div>
+    </nav>
+
+    <!-- Kampanya Popup Modal -->
+    <div id="campaign-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-8 shadow-2xl relative">
+            <button onclick="closeCampaignModal()"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700">
+                <span class="material-icons text-sm">close</span>
+            </button>
+            <div id="modal-icon" class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6">
+                <span class="material-icons text-primary text-3xl">local_offer</span>
             </div>
-        </main>
-        <!-- Footer Footer -->
-        <footer class="py-8 px-10 text-center border-t border-[#f3eee7] dark:border-[#3a2f21]">
-            <p class="text-sm text-[#9a794c] dark:text-[#b89a71]">© 2024 Croissant Cafe &amp; Bakery. Tüm hakları
-                saklıdır.</p>
-        </footer>
+            <h3 id="modal-title" class="font-display text-2xl font-bold mb-3">Kampanya Adı</h3>
+            <p id="modal-package" class="text-primary font-medium mb-3"></p>
+            <p id="modal-description" class="text-slate-600 dark:text-slate-400 mb-4"></p>
+            <div id="modal-price" class="text-2xl font-black text-primary mb-6"></div>
+            <button onclick="closeCampaignModal()"
+                class="w-full bg-primary text-white py-3 rounded-xl font-bold hover:bg-primary/90">Anladım</button>
+        </div>
     </div>
+
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-8">
+            <!-- İlerleme Barı -->
+            <div class="w-full flex flex-col gap-3">
+                <div class="flex gap-6 justify-between items-end">
+                    <h1 class="font-display text-3xl font-bold">Güvenli Ödeme</h1>
+                    <p class="text-primary text-sm font-bold">Adım 2 / 3</p>
+                </div>
+                <div class="rounded-full bg-orange-100 dark:bg-slate-800 h-2 w-full overflow-hidden">
+                    <div class="h-full rounded-full bg-primary" style="width: 66%;"></div>
+                </div>
+                <div
+                    class="flex gap-2 items-center text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">
+                    <span>Sepet</span>
+                    <span class="material-icons text-sm">chevron_right</span>
+                    <span class="text-primary font-bold">Ödeme</span>
+                    <span class="material-icons text-sm">chevron_right</span>
+                    <span>Onay</span>
+                </div>
+            </div>
+
+            <!-- İki Sütunlu Layout -->
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sol Taraf: Sipariş Özeti -->
+                <div class="flex-1 flex flex-col gap-6">
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-3xl border border-orange-50 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <h3
+                            class="font-display text-xl font-bold px-6 pt-6 pb-4 border-b border-orange-50 dark:border-slate-800">
+                            Sipariş Özeti
+                        </h3>
+                        <div id="cart-items" class="divide-y divide-orange-50 dark:divide-slate-800">
+                        </div>
+                        <div id="empty-cart" class="hidden p-8 text-center text-slate-500">
+                            <span class="material-icons text-5xl text-slate-300 mb-4">shopping_cart</span>
+                            <p>Sepetiniz boş</p>
+                            <a href="menu.html" class="text-primary font-bold hover:underline mt-2 inline-block">Menüye
+                                git</a>
+                        </div>
+                        <!-- Toplam Bölümü -->
+                        <div id="cart-totals" class="bg-orange-50/50 dark:bg-slate-800/50 p-6 space-y-3">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500 dark:text-slate-400">Ara Toplam</span>
+                                <span id="subtotal" class="font-medium">₺0</span>
+                            </div>
+
+                            <!-- Kampanyadan Yararlan Çekmecesi -->
+                            <div class="border-t border-orange-100 dark:border-slate-700 pt-3">
+                                <button onclick="toggleCampaignDrawer()"
+                                    class="w-full flex items-center justify-between text-left hover:bg-orange-100/50 dark:hover:bg-slate-700/50 p-2 rounded-lg transition-colors">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-icons text-primary">local_offer</span>
+                                        <span class="font-bold text-primary">Kampanyadan Yararlan!</span>
+                                    </div>
+                                    <span id="drawer-arrow"
+                                        class="material-icons text-primary transition-transform">expand_more</span>
+                                </button>
+
+                                <div id="campaign-drawer" class="campaign-drawer">
+                                    <div class="space-y-3 pt-3" id="campaign-list">
+                                        <!-- Kampanyalar JavaScript ile yüklenecek -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- İndirim Satırı -->
+                            <div id="discount-row" class="hidden flex justify-between text-sm text-green-600">
+                                <span>Kampanya Paketi</span>
+                                <span id="discount-amount">-₺0</span>
+                            </div>
+
+                            <div
+                                class="border-t border-orange-100 dark:border-slate-700 pt-3 flex justify-between items-center">
+                                <span class="text-lg font-bold">Toplam</span>
+                                <span id="total" class="text-2xl font-black text-primary">₺0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Güvenlik Rozeti -->
+                    <div class="flex items-center gap-3 p-4 bg-primary/10 border border-primary/20 rounded-xl">
+                        <span class="material-icons text-primary">verified_user</span>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-tight">
+                            Ödemeniz 256-bit SSL sertifikası ile uçtan uca şifrelenmektedir. Kart bilgileriniz
+                            sunucularımızda saklanmaz.
+                        </p>
+                    </div>
+
+                    <!-- Kampanya Uyarısı -->
+                    <div id="campaign-info"
+                        class="hidden items-center gap-3 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl">
+                        <span class="material-icons text-green-500">check_circle</span>
+                        <p id="campaign-info-text" class="text-sm text-green-600 dark:text-green-400"></p>
+                    </div>
+                </div>
+
+                <!-- Sağ Taraf: Ödeme Formu -->
+                <div class="flex-[1.2] flex flex-col gap-6">
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-3xl border border-orange-50 dark:border-slate-800 p-8 shadow-sm">
+                        <h3 class="font-display text-xl font-bold mb-6 flex items-center gap-2">
+                            <span class="material-icons text-primary">payment</span>
+                            Ödeme Bilgileri
+                        </h3>
+                        <form id="payment-form" class="space-y-6">
+                            <!-- Masa Numarası ve Kişisel Bilgiler -->
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">Masa Numarası</label>
+                                    <input id="table-number" required
+                                        class="w-full rounded-xl border-orange-100 dark:border-slate-700 bg-transparent focus:ring-primary focus:border-primary transition-all"
+                                        placeholder="Örn: 5" type="number" min="1" max="99" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">Ad Soyad</label>
+                                    <input required
+                                        class="w-full rounded-xl border-orange-100 dark:border-slate-700 bg-transparent focus:ring-primary focus:border-primary transition-all"
+                                        placeholder="Kartın üzerindeki isim" type="text" />
+                                </div>
+                            </div>
+                            <!-- Kart Bilgileri -->
+                            <div class="space-y-4 pt-4 border-t border-orange-50 dark:border-slate-800">
+                                <p class="text-sm font-bold text-slate-500 uppercase tracking-wider">Kart Bilgileri</p>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Kart Numarası</label>
+                                    <div class="relative">
+                                        <input required
+                                            class="w-full rounded-xl border-orange-100 dark:border-slate-700 bg-transparent focus:ring-primary focus:border-primary transition-all pl-4 pr-12"
+                                            placeholder="0000 0000 0000 0000" type="text" />
+                                        <div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
+                                            <div class="w-8 h-5 bg-gray-200 rounded-sm"></div>
+                                            <div class="w-8 h-5 bg-gray-300 rounded-sm"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">Son Kullanma (AA/YY)</label>
+                                        <input required
+                                            class="w-full rounded-xl border-orange-100 dark:border-slate-700 bg-transparent focus:ring-primary focus:border-primary transition-all"
+                                            placeholder="MM/YY" type="text" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">CVV</label>
+                                        <input required
+                                            class="w-full rounded-xl border-orange-100 dark:border-slate-700 bg-transparent focus:ring-primary focus:border-primary transition-all"
+                                            placeholder="123" type="text" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Şartlar -->
+                            <div class="flex items-start gap-3 py-2">
+                                <input class="mt-1 rounded border-orange-200 text-primary focus:ring-primary" id="terms"
+                                    type="checkbox" required />
+                                <label class="text-xs text-slate-500 leading-normal" for="terms">
+                                    <a class="underline text-primary" href="#">Mesafeli Satış Sözleşmesi</a>'ni ve
+                                    <a class="underline text-primary" href="#">Kullanım Koşulları</a>'nı okudum, kabul
+                                    ediyorum.
+                                </label>
+                            </div>
+                            <!-- Gönder Butonu -->
+                            <button id="submit-btn"
+                                class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+                                type="submit">
+                                <span
+                                    class="material-icons text-lg transition-transform group-hover:scale-110">lock</span>
+                                <span id="submit-text">Ödemeyi Tamamla (₺0)</span>
+                            </button>
+                            <!-- Ödeme Yöntemleri -->
+                            <div
+                                class="flex justify-center gap-4 opacity-50 grayscale hover:grayscale-0 transition-all">
+                                <span class="text-xs font-bold border border-gray-400 px-2 py-1 rounded">VISA</span>
+                                <span
+                                    class="text-xs font-bold border border-gray-400 px-2 py-1 rounded">MASTERCARD</span>
+                                <span class="text-xs font-bold border border-gray-400 px-2 py-1 rounded">TROY</span>
+                            </div>
+                        </form>
+                    </div>
+                    <a class="flex items-center justify-center gap-2 text-sm text-slate-500 hover:text-primary transition-colors"
+                        href="menu.html">
+                        <span class="material-icons text-sm">arrow_back</span>
+                        Menüye Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-orange-50 dark:bg-slate-950 pt-10 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div
+                class="border-t border-orange-100 dark:border-slate-800 pt-8 flex flex-col md:row items-center justify-between gap-4">
+                <p class="text-sm text-slate-400">© 2024 Qruvasan Co. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        // Kampanya verileri (Kampanyalar.json'dan)
+        const campaigns = [
+            {
+                id: "klasik",
+                baslik: "Klasik Başlangıç",
+                paket_icerigi: "Klasik Butter Kruvasan + Americano",
+                fiyat: 190,
+                aciklama: "Güne çıtır bir başlangıç yapmak isteyenlere; günün ilk ışıkları kadar taze.",
+                icon: "wb_sunny",
+                color: "primary"
+            },
+            {
+                id: "ogle",
+                baslik: "Öğle Kaçamağı",
+                paket_icerigi: "Herhangi bir Tuzlu Kruvasan + Artizan Soğuk Çay",
+                fiyat: 290,
+                aciklama: "Öğle molanı biraz lezzet, biraz da ferahlıkla taçlandır diye yanındayız.",
+                icon: "lunch_dining",
+                color: "green-500"
+            },
+            {
+                id: "tatli",
+                baslik: "Tatlı Sohbetler",
+                paket_icerigi: "Herhangi 2 Tatlı Kruvasan + 2 Latte",
+                fiyat: 550,
+                aciklama: "En tatlı anlar paylaştıkça çoğalır; sevdiğinle bir kahve arası vermen için hazırladık.",
+                icon: "favorite",
+                color: "blue-500"
+            },
+            {
+                id: "frappe",
+                baslik: "Frappe Keyfi",
+                paket_icerigi: "Frappe alana, ikinci Frappe %50 indirimli",
+                fiyat: "Değişken",
+                aciklama: "Serinlik paylaştıkça güzel! Arkadaşınla beraber buz gibi bir molaya ne dersin?",
+                icon: "ac_unit",
+                color: "cyan-500"
+            },
+            {
+                id: "kitap",
+                baslik: "Kitap & Kruvasan",
+                paket_icerigi: "Hafta içi 10:00 - 14:00 arası Filtre Kahve + Sade Kruvasan",
+                fiyat: 170,
+                aciklama: "Kitabını al gel, sakinliğin ve çıtırtının keyfini birlikte çıkaralım.",
+                icon: "menu_book",
+                color: "amber-500"
+            }
+        ];
+
+        let selectedCampaign = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCampaigns();
+            renderCart();
+        });
+
+        function renderCampaigns() {
+            const container = document.getElementById('campaign-list');
+            let html = '';
+
+            campaigns.forEach(campaign => {
+                const priceText = typeof campaign.fiyat === 'number' ? `₺${campaign.fiyat}` : campaign.fiyat;
+                html += `
+                <div class="flex items-start gap-3 p-3 bg-white dark:bg-slate-800 rounded-xl border border-orange-100 dark:border-slate-700">
+                    <input type="radio" name="campaign" id="campaign-${campaign.id}" value="${campaign.id}" class="mt-1 text-primary focus:ring-primary" onchange="selectCampaign('${campaign.id}')">
+                    <div class="flex-1">
+                        <label for="campaign-${campaign.id}" class="font-bold text-sm cursor-pointer flex items-center gap-2">
+                            ${campaign.baslik}
+                            <button onclick="event.preventDefault(); showCampaignDetails('${campaign.id}')" class="text-primary hover:text-primary/70">
+                                <span class="material-icons text-sm">info</span>
+                            </button>
+                        </label>
+                        <p class="text-xs text-slate-500">${campaign.paket_icerigi}</p>
+                    </div>
+                    <span class="text-primary font-bold text-sm">${priceText}</span>
+                </div>`;
+            });
+
+            // Kampanya iptal seçeneği
+            html += `
+            <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-700 rounded-xl">
+                <input type="radio" name="campaign" id="campaign-none" value="" class="text-slate-400 focus:ring-slate-400" onchange="selectCampaign(null)" checked>
+                <label for="campaign-none" class="text-sm text-slate-500 cursor-pointer">Kampanya kullanma</label>
+            </div>`;
+
+            container.innerHTML = html;
+        }
+
+        function toggleCampaignDrawer() {
+            const drawer = document.getElementById('campaign-drawer');
+            const arrow = document.getElementById('drawer-arrow');
+            drawer.classList.toggle('open');
+            arrow.style.transform = drawer.classList.contains('open') ? 'rotate(180deg)' : '';
+        }
+
+        function showCampaignDetails(campaignId) {
+            const campaign = campaigns.find(c => c.id === campaignId);
+            if (!campaign) return;
+
+            const modal = document.getElementById('campaign-modal');
+            const priceText = typeof campaign.fiyat === 'number' ? `₺${campaign.fiyat}` : campaign.fiyat;
+
+            document.getElementById('modal-title').textContent = campaign.baslik;
+            document.getElementById('modal-package').textContent = campaign.paket_icerigi;
+            document.getElementById('modal-description').textContent = campaign.aciklama;
+            document.getElementById('modal-price').textContent = priceText;
+            document.getElementById('modal-icon').innerHTML = `<span class="material-icons text-primary text-3xl">${campaign.icon}</span>`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCampaignModal() {
+            const modal = document.getElementById('campaign-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function getCartItems() {
+            const saved = localStorage.getItem('qruvasan_cart');
+            return saved ? JSON.parse(saved) : [];
+        }
+
+        function selectCampaign(campaignId) {
+            selectedCampaign = campaignId ? campaigns.find(c => c.id === campaignId) : null;
+            updateTotals();
+        }
+
+        function updateTotals() {
+            const items = getCartItems();
+            const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            let total = subtotal;
+            let discount = 0;
+
+            const discountRow = document.getElementById('discount-row');
+            const discountAmount = document.getElementById('discount-amount');
+            const infoEl = document.getElementById('campaign-info');
+            const infoText = document.getElementById('campaign-info-text');
+
+            if (selectedCampaign && typeof selectedCampaign.fiyat === 'number') {
+                // Kampanya paket fiyatını kullan
+                total = selectedCampaign.fiyat;
+                discount = subtotal - total;
+
+                if (discount > 0) {
+                    discountRow.classList.remove('hidden');
+                    discountRow.classList.add('flex');
+                    discountAmount.textContent = `-₺${discount}`;
+
+                    infoEl.classList.remove('hidden');
+                    infoEl.classList.add('flex');
+                    infoText.textContent = `"${selectedCampaign.baslik}" kampanyası uygulandı!`;
+                } else {
+                    discountRow.classList.add('hidden');
+                    infoEl.classList.add('hidden');
+                }
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+                infoEl.classList.add('hidden');
+                infoEl.classList.remove('flex');
+            }
+
+            document.getElementById('subtotal').textContent = '₺' + subtotal;
+            document.getElementById('total').textContent = '₺' + total;
+            document.getElementById('submit-text').textContent = 'Ödemeyi Tamamla (₺' + total + ')';
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = items.length === 0;
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            const emptyCart = document.getElementById('empty-cart');
+            const cartTotals = document.getElementById('cart-totals');
+
+            const items = getCartItems();
+
+            if (items.length === 0) {
+                cartItems.innerHTML = '';
+                emptyCart.classList.remove('hidden');
+                cartTotals.classList.add('hidden');
+                document.getElementById('submit-btn').disabled = true;
+                document.getElementById('submit-text').textContent = 'Sepet Boş';
+                return;
+            }
+
+            emptyCart.classList.add('hidden');
+            cartTotals.classList.remove('hidden');
+
+            let html = '';
+
+            items.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                html += `
+                    <div class="flex items-center gap-4 px-6 py-4 justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <span class="material-icons text-primary">bakery_dining</span>
+                            </div>
+                            <div class="flex flex-col justify-center">
+                                <p class="font-bold">${item.name}</p>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <button onclick="updateQuantity(${index}, -1)" class="w-6 h-6 rounded bg-slate-100 dark:bg-slate-800 text-sm font-bold hover:bg-primary hover:text-white">-</button>
+                                    <span class="text-sm font-medium">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${index}, 1)" class="w-6 h-6 rounded bg-slate-100 dark:bg-slate-800 text-sm font-bold hover:bg-primary hover:text-white">+</button>
+                                    <button onclick="removeItem(${index})" class="ml-2 text-red-500 hover:text-red-700">
+                                        <span class="material-icons text-sm">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shrink-0 text-right">
+                            <p class="font-bold">₺${itemTotal}</p>
+                            <p class="text-slate-500 text-xs">₺${item.price} / adet</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItems.innerHTML = html;
+            updateTotals();
+        }
+
+        function updateQuantity(index, delta) {
+            const items = getCartItems();
+
+            if (items[index]) {
+                items[index].quantity += delta;
+                if (items[index].quantity <= 0) {
+                    items.splice(index, 1);
+                }
+                localStorage.setItem('qruvasan_cart', JSON.stringify(items));
+                renderCart();
+            }
+        }
+
+        function removeItem(index) {
+            const items = getCartItems();
+            items.splice(index, 1);
+            localStorage.setItem('qruvasan_cart', JSON.stringify(items));
+            renderCart();
+        }
+
+        document.getElementById('payment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const tableNumber = document.getElementById('table-number').value;
+            let message = `Siparişiniz Masa ${tableNumber} için alındı!`;
+
+            if (selectedCampaign) {
+                message += `\nUygulanan kampanya: ${selectedCampaign.baslik}`;
+            }
+            message += '\nTeşekkür ederiz!';
+
+            alert(message);
+            localStorage.removeItem('qruvasan_cart');
+            window.location.href = 'index.html';
+        });
+    </script>
 </body>
 
 </html>
